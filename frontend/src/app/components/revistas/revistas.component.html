@@ -1,0 +1,18 @@
+<section class="wrap" id="revistas">
+  <div class="sh"><h2>Revista musical</h2></div>
+  @for (revista of data.revistas(); track revista.id; let i=$index) {
+    <article class="magazine" [id]="'revista-' + revista.slug">
+      @if (revista.portada) { <img class="magazine-cover" [src]="revista.portada" alt="Portada de la revista"> }
+      <div>
+        <small>{{ i === 0 ? 'Última edición · ' : '' }}{{ month(revista.mes,revista.anio) }}</small>
+        <h3>{{ revista.titulo }}</h3><p>{{ revista.descripcion }}</p>
+        @for (art of revista.articulos; track art.id) {
+          <details class="magazine-article"><summary>{{ art.titulo }}</summary>
+            @if (art.portada) { <img class="magazine-image" [src]="art.portada" alt=""> }
+            <div class="editorial-text">{{ art.texto }}</div>
+          </details>
+        } @empty { <p>No hay artículos publicados en esta edición.</p> }
+      </div>
+    </article>
+  } @empty { <div class="episode-space"><span class="episode-soon">Próximamente la primera edición</span></div> }
+</section>

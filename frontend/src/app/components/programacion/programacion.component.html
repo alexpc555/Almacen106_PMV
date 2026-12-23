@@ -1,0 +1,24 @@
+<section class="wrap" id="programacion">
+  <div class="sh"><h2>Programación</h2><span>Horario del centro de México</span></div>
+  @if (data.programas().length) {
+    <div class="tw"><table aria-label="Programación semanal"><thead><tr><th>Día</th><th>Horario</th><th>Programa</th></tr></thead><tbody>
+      @for (p of data.programas(); track p.id) { <tr><td>{{ days[p.dia-1] }}</td><td>{{ p.inicio.slice(0,5) }}–{{ p.fin.slice(0,5) }}</td><td>{{ p.titulo }}</td></tr> }
+    </tbody></table></div>
+  } @else { <p>Horarios pendientes de confirmación.</p> }
+  <div class="calendar">
+    <div class="calendar-head"><button type="button" class="action" aria-label="Mes anterior" (click)="move(-1)">‹</button><strong>{{ title() }}</strong><button type="button" class="action" aria-label="Mes siguiente" (click)="move(1)">›</button></div>
+    <div class="calendar-grid">
+      @for (day of days; track day) { <div class="calendar-weekday">{{ day.slice(0,3) }}</div> }
+      @for (d of dates(); track $index) {
+        <div class="calendar-day" [class.planned]="d?.planned" [class.edition]="d?.edition">
+          @if(d) { <span>{{ d.day }}</span>
+            @if(d.episodes.length) { @for (ep of d.episodes; track ep.id) { <a [href]="'#capitulo-'+ep.slug" [attr.aria-label]="ep.titulo">Capítulo</a> } }
+            @else if(d.planned) { <small>Previsto</small> }
+            @if(d.edition) { <small>Revista</small> }
+          }
+        </div>
+      }
+    </div>
+    <p class="calendar-legend">Martes y jueves: emisiones previstas. Fin de mes: revista prevista. Sujetos a confirmación.</p>
+  </div>
+</section>

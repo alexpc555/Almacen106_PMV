@@ -1,0 +1,25 @@
+<section class="wrap" id="sabias-que">
+  <div class="sh"><h2>¿Sabías que?</h2></div>
+  <div class="articles-grid">
+    @for (article of articles(); track article.id; let i=$index) {
+      <details class="article-card">
+        <summary (click)="open(article,$event)" aria-haspopup="dialog">
+          <span class="article-cover" [class]="article.estilo">
+            @if (article.portada) { <img class="cover-image" [src]="article.portada" alt=""> }
+            <span class="cover-kicker">{{ article.etiqueta }}</span>
+            <span class="cover-number">{{ (i + 1).toString().padStart(2,'0') }}</span>
+          </span>
+          <span class="article-card-copy"><strong>{{ article.titulo }}</strong><span class="article-cta">Abrir artículo <span aria-hidden="true">＋</span></span></span>
+        </summary>
+      </details>
+    } @empty { <p>Próximamente nuevos artículos.</p> }
+  </div>
+</section>
+<dialog class="article-modal" #dialog aria-labelledby="article-modal-title" (click)="onBackdrop($event)" (close)="onClosed()">
+  <article class="article-modal-card">
+    <button class="article-modal-close" type="button" aria-label="Cerrar artículo" (click)="close()" autofocus>×</button>
+    <span class="article-modal-tag">{{ selected()?.etiqueta }}</span>
+    <h2 class="article-modal-title" id="article-modal-title">{{ selected()?.titulo }}</h2>
+    <div class="article-modal-content editorial-text">{{ selected()?.texto }}</div>
+  </article>
+</dialog>

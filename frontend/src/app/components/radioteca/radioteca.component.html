@@ -1,0 +1,15 @@
+<section class="wrap" id="radioteca">
+  <div class="sh">
+    <h2>Radioteca</h2>
+    @if (playlists[0]; as playlist) {
+      <a [href]="playlist.link" target="_blank" rel="noopener">Escucha la playlist en Spotify</a>
+    }
+  </div>
+  <div class="embeds" id="spotify">
+    @for (playlist of playlists; track playlist.id) {
+      <iframe loading="lazy" height="352" allow="encrypted-media" title="Playlist de Spotify" [src]="playlist.embed"></iframe>
+    } @empty {
+      <div class="ph">Agrega los ID de tus playlists en la configuración.</div>
+    }
+  </div>
+</section>

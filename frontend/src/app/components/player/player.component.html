@@ -1,0 +1,64 @@
+<div class="player" #mainPlayer id="player" [class.on]="audio.playing()">
+      <div class="head"><i class="led" aria-hidden="true"></i><span>Almacén 106 · Capítulos</span></div>
+      <div class="tape-mechanism" aria-label="Grabadora de cinta de carretes abiertos">
+        <div class="tape-guides" aria-hidden="true"></div>
+        <svg class="reel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle cx="100" cy="100" r="94" class="reel-disc"/>
+          <g class="reel-blades" fill="var(--ink)">
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z"/>
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z" transform="rotate(120 100 100)"/>
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z" transform="rotate(240 100 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="18" class="reel-hub"/>
+          <circle cx="100" cy="100" r="6" class="reel-hub-center"/>
+        </svg>
+        <div class="cassette-window">
+          <span id="artist">{{ audio.artist() }}</span>
+          <strong id="title">{{ audio.title() }}</strong>
+        </div>
+        <svg class="reel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle cx="100" cy="100" r="94" class="reel-disc"/>
+          <g class="reel-blades" fill="var(--ink)">
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z"/>
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z" transform="rotate(120 100 100)"/>
+            <path d="M94 91C82 76 71 55 76 31c21 8 29 28 28 59z" transform="rotate(240 100 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="18" class="reel-hub"/>
+          <circle cx="100" cy="100" r="6" class="reel-hub-center"/>
+        </svg>
+      </div>
+      <div class="tape-console">
+        <div class="vu-pair" aria-hidden="true">
+          <div class="vu"><span>L</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="vu"><span>R</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="transport-row">
+          <div class="transport-decor" aria-hidden="true"><span>◀◀</span><span>■</span></div>
+          <button id="play" type="button" [attr.aria-label]="audio.playing() ? 'Pausar' : 'Reproducir'" [disabled]="audio.connecting() || !audio.episodio()" (click)="audio.toggle()">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="transport-decor" aria-hidden="true"><span>▶▶</span><span class="rec">●</span></div>
+          <label class="vol">Volumen
+            <input id="vol" type="range" min="0" max="1" step=".01" [value]="audio.volume()" (input)="onVolumeChange($event)">
+          </label>
+        </div>
+      </div>
+      @if (audio.episodio()) {
+      <div class="timeline">
+        <span>{{ formatTime(audio.position()) }}</span>
+        <input type="range" min="0" [max]="audio.duration() || 1" step="1" [value]="audio.position()" (input)="onSeek($event)" aria-label="Posición del audio">
+        <span>{{ formatTime(audio.duration()) }}</span>
+      </div>
+    }
+    <p class="msg" id="msg" role="status" aria-live="polite">{{ audio.message() }}</p>
+    </div>
+
+@if (mini() && audio.episodio()) {
+  <div class="mini-player" role="region" aria-label="Reproductor fijo">
+    <button type="button" class="action" (click)="audio.toggle()" [disabled]="audio.connecting()" [attr.aria-label]="audio.playing() ? 'Pausar' : 'Reproducir'">{{ audio.playing() ? 'Ⅱ' : '▶' }}</button>
+    <div class="mini-name"><strong>{{ audio.title() }}</strong><small>{{ formatTime(audio.position()) }} / {{ formatTime(audio.duration()) }}</small></div>
+    <input type="range" min="0" [max]="audio.duration() || 1" step="1" [value]="audio.position()" (input)="onSeek($event)" aria-label="Posición del audio">
+    <a href="#inicio" aria-label="Ir al reproductor completo">↑</a>
+  </div>
+}

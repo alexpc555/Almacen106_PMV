@@ -1,0 +1,29 @@
+<section class="wrap" id="novedades">
+  <div class="sh"><h2>Recién llegado</h2></div>
+  @if (data.cargando()) {
+    <div class="episode-space">Cargando capítulos…</div>
+  } @else if (data.error()) {
+    <div class="episode-space">No fue posible conectar con la estación. <button class="action" type="button" (click)="data.cargar()">Reintentar</button></div>
+  } @else if (latest(); as episode) {
+    <div class="episode-feature">
+      @if (episode.portada) { <img [src]="episode.portada" alt=""> }
+      <div>
+        <span class="episode-soon">{{ episode.fecha_emision }} · {{ time(episode.duracion_segundos) }} min</span>
+        <h3>{{ episode.titulo }}</h3><p>{{ episode.descripcion }}</p>
+        <button class="action" type="button" (click)="audio.select(episode,true)">▶ Escuchar capítulo</button>
+      </div>
+    </div>
+  } @else {
+    <div class="episode-space"><span class="episode-title">Primer episodio</span><span class="episode-soon">Próximamente</span></div>
+  }
+</section>
+<section class="wrap" id="capitulos">
+  <div class="sh"><h2>Capítulos</h2><label class="search">Buscar <input #query type="search" placeholder="Título" (input)="search.set(query.value)"></label></div>
+  @for (episode of filtered(); track episode.id) {
+    <article class="episode-row" [id]="'capitulo-' + episode.slug">
+      @if (episode.portada) { <img [src]="episode.portada" alt=""> }
+      <div><small>{{ episode.fecha_emision }} · {{ time(episode.duracion_segundos) }} min</small><h3>{{ episode.titulo }}</h3><p>{{ episode.descripcion }}</p></div>
+      <button class="action" type="button" (click)="audio.select(episode,true)">▶ Escuchar</button>
+    </article>
+  } @empty { <p>No hay capítulos para mostrar.</p> }
+</section>

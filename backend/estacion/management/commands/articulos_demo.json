@@ -1,0 +1,26 @@
+[
+  {
+    "titulo": "¿Qué diferencia hay entre MP3, WAV y FLAC?",
+    "etiqueta": "A106 / GUÍA",
+    "estilo": "cover-radio",
+    "texto": "MP3 reduce el tamaño del archivo descartando parte de la información de audio; es práctico para compartir y escuchar música. WAV suele guardar audio PCM sin comprimir, con archivos más grandes. FLAC comprime el audio sin perder información, así que conserva la calidad original ocupando menos espacio que WAV. En resumen: MP3 ahorra más espacio; WAV y FLAC conservan el audio sin pérdida."
+  },
+  {
+    "titulo": "¿Qué hay detrás de tu canción favorita?",
+    "etiqueta": "A106 / SONIDO",
+    "estilo": "cover-music",
+    "texto": "Una canción suele comenzar con una idea, una melodía o un ritmo. Después se escriben y arreglan sus partes, se graban las voces y los instrumentos, y se mezclan y masterizan para equilibrar el sonido. Para publicarla, el artista o su equipo la entrega a una distribuidora digital, que la envía a plataformas como Spotify y Apple Music junto con la portada y los créditos."
+  },
+  {
+    "titulo": "¿Qué sucede detrás del micrófono?",
+    "etiqueta": "A106 / CABINA",
+    "estilo": "cover-studio",
+    "texto": "Antes de cada programa se prepara una pauta, se revisa el audio y se organiza la música. Durante la transmisión, quien conduce enlaza las ideas y cuida el ritmo del espacio. La cabina combina planeación y momentos espontáneos."
+  },
+  {
+    "titulo": "¿Qué hace especial a una sesión?",
+    "etiqueta": "A106 / ARCHIVO",
+    "estilo": "cover-session",
+    "texto": "Una sesión reúne a músicos y audiencia alrededor de una interpretación. Cada toma conserva detalles propios del momento: los arreglos, la energía y la interacción entre quienes tocan. Por eso una sesión puede sonar diferente a la versión de estudio."
+  }
+]

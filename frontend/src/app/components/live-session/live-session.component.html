@@ -1,0 +1,18 @@
+<section class="wrap" id="live-sesion">
+  <div class="sh">
+    <h2>Live session</h2>
+    @if (videos[0]; as video) {
+      <a [href]="video.link" target="_blank" rel="noopener">Ver en YouTube</a>
+    }
+  </div>
+  <div class="embeds" id="youtube">
+    @for (video of videos; track video.id) {
+      <a class="youtube-card" [href]="video.link" target="_blank" rel="noopener" aria-label="Ver sesión en YouTube">
+        <img loading="lazy" [src]="video.image" alt="Vista previa de la sesión en YouTube">
+        <span class="yt-play" aria-hidden="true"></span>
+      </a>
+    } @empty {
+      <div class="ph">Agrega los ID de tus videos en la configuración.</div>
+    }
+  </div>
+</section>

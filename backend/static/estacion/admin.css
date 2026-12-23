@@ -1,0 +1,3 @@
+:root { --primary: #79542d; --secondary: #211a13; --accent: #e6bd80; --header-color: #e6bd80; --header-branding-color: #e6bd80; --header-bg: #211a13; --button-bg: #79542d; --default-button-bg: #a54012; }
+#site-name a { font-weight:700; letter-spacing:.07em; }
+.module caption, .module h2 { letter-spacing:.03em; }

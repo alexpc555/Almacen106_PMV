@@ -1,0 +1,52 @@
+:root{--header-h:80px}
+header.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(22,19,15,.97);color:var(--label);height:var(--header-h);box-shadow:0 5px 22px rgba(22,19,15,.15);backdrop-filter:blur(12px)}
+.bar{position:relative;width:min(1160px,100% - 3rem);height:100%;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:0;margin-inline:auto}
+.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.7rem;font-size:1.8rem;text-decoration:none;color:var(--kraft);white-space:nowrap;transition:left .3s ease,transform .3s ease}
+.logo img{width:2.35rem;height:2.35rem}
+.shuffle-char{display:inline-block;transform-origin:50% 60%;will-change:transform,filter}
+.shuffle-char.is-animating{transition:filter .05s linear,transform .05s linear}
+.mobile-menu{display:contents}
+.mobile-menu nav,.mobile-menu .social{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.35rem;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-.25rem);transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
+.mobile-menu nav{margin-left:auto}
+.mobile-menu nav a{font-size:.9rem;font-weight:700;color:var(--label);text-decoration:none}
+.mobile-menu .social{font-size:.78rem;color:var(--kraft)}
+.mobile-menu .social a{color:var(--kraft);text-decoration:underline;text-underline-offset:4px}
+.site-header.is-scrolled .logo{left:0;transform:translateY(-50%)}
+.mobile-menu nav a:hover,.mobile-menu nav a:focus-visible,.mobile-menu .social a:hover,.mobile-menu .social a:focus-visible{color:var(--fork);text-decoration:underline;text-underline-offset:5px}
+.site-header :focus-visible{outline:3px solid var(--label);outline-offset:4px}
+.menu-toggle{display:none}
+main#inicio{padding-top:var(--header-h)}
+main#inicio,#programacion,#radioteca,#sabias-que,#live-sesion{scroll-margin-top:var(--header-h)}
+@media(max-width:980px) and (min-width:768px){
+  .bar{width:calc(100% - 2rem);gap:.55rem}
+  .logo{font-size:1.35rem;gap:.45rem}
+  .logo img{width:2rem;height:2rem}
+  .mobile-menu nav,.mobile-menu .social{gap:.3rem .65rem}
+  .mobile-menu nav a{font-size:.76rem}
+  .mobile-menu .social{font-size:.66rem}
+}
+@media(min-width:768px){
+  .site-header.is-scrolled .mobile-menu nav,.site-header.is-scrolled .mobile-menu .social{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+}
+@media(max-width:767px){
+  :root{--header-h:68px}
+  .bar{width:calc(100% - 1.4rem)}
+  .logo{font-size:1.6rem}
+  .site-header.is-scrolled .logo{left:0;transform:translateY(-50%)}
+  .menu-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:10px;border:1px solid rgba(244,239,227,.38);border-radius:4px;background:transparent;color:var(--label);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .menu-toggle span{display:block;width:19px;height:2px;background:currentColor;transition:transform .3s ease,opacity .3s ease}
+  .site-header.is-scrolled .menu-toggle{display:flex}
+  .mobile-menu{position:absolute;top:var(--header-h);left:0;right:0;display:flex;flex-direction:column;gap:1rem;padding:1rem max(1rem,calc((100vw - 600px)/2));background:rgba(22,19,15,.98);box-shadow:0 12px 22px rgba(22,19,15,.22);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-.4rem);transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
+  .site-header.is-menu-open .mobile-menu nav,.site-header.is-menu-open .mobile-menu .social{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .site-header.is-menu-open .mobile-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+  .mobile-menu nav,.mobile-menu .social{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0}
+  .mobile-menu nav a{font-size:1rem}
+  .mobile-menu .social{flex-direction:row;flex-wrap:wrap;gap:.5rem 1rem}
+  .site-header.is-menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .site-header.is-menu-open .menu-toggle span:nth-child(2){opacity:0}
+  .site-header.is-menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo,.mobile-menu,.mobile-menu nav,.mobile-menu .social,.menu-toggle span{transition:none}
+  .shuffle-char,.shuffle-char.is-animating{will-change:auto;transition:none;filter:none!important;transform:none!important}
+}

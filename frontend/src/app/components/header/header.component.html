@@ -1,0 +1,24 @@
+<header class="site-header" [class.is-scrolled]="scrolled()" [class.is-menu-open]="menuOpen()">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="Almacén 106" (click)="closeMenu()" (focusin)="replayShuffle()">
+      <img src="img/logo.svg" alt="" width="35" height="35">
+      <span class="shuffle-text" #logoText aria-hidden="true" (pointerenter)="replayShuffle()">@for (glyph of glyphs(); track $index) {<span class="shuffle-char" [class.is-animating]="animating()" [style.filter]="glyph.filter" [style.transform]="glyph.transform">{{ glyph.char === ' ' ? ' ' : glyph.char }}</span>}</span>
+    </a>
+    <button class="menu-toggle" type="button" #menuToggle
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'" [attr.aria-expanded]="menuOpen()" aria-controls="header-menu" (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="mobile-menu" id="header-menu">
+      <nav aria-label="Navegación principal">
+        @for (item of nav; track item.href) {
+          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+        }
+      </nav>
+      <div class="social" aria-label="Redes sociales">
+        @for (item of social; track item.label) {
+          <a [href]="item.url" target="_blank" rel="noopener" (click)="closeMenu()">{{ item.label }}</a>
+        }
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,11 @@
+:root{--kraft:#c8a46e;--kraft-d:#a98448;--ink:#16130f;--label:#f4efe3;--fork:#e8530e;--pallet:#1c3faa;--soft:#4a3d28;color-scheme:light;--line:rgba(22,19,15,.2);--shadow:0 18px 48px rgba(22,19,15,.14)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:6.5rem}
+body{background:var(--kraft) repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 6px);color:var(--ink);font:400 1rem/1.65 Archivo,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pallet);outline-offset:4px}
+header :focus-visible,footer :focus-visible{outline-color:var(--label)}
+.wrap{width:min(1160px,100% - 3rem);margin-inline:auto}
+h1,h2,h3,.logo{font-family:'Metal Mania','Big Shoulders Stencil Display',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.035em}
+::selection{background:var(--fork);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
