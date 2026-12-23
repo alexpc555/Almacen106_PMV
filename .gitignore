@@ -1,0 +1,18 @@
+# Frontend
+node_modules/
+dist/
+.next/
+
+# Backend Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
